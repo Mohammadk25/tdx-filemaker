@@ -1,0 +1,308 @@
+{
+  "_how_to_edit": [
+    "This file tells the converter which TDX column goes with which Inventory (FileMaker Pro) field.",
+    "Easiest way to change it: open the app and use the Field Mapping tab. You can also edit it here in Notepad.",
+    "",
+    "Each { ... } block in \"fields\" is one pair:",
+    "  tdx        = column name exactly as it appears in the TDX spreadsheet   (null = TDX has no such column)",
+    "  inventory  = field name exactly as it is in FileMaker Pro (Inventory)    (null = Inventory has no such field)",
+    "  type       = text, number, date or datetime",
+    "  enabled    = true to convert this field, false to skip it",
+    "  default    = (optional) value to write when the cell is empty or the column is missing",
+    "  value_map  = (optional) value list, always written  \"TDX value\": \"Inventory value\"",
+    "               Going Inventory -> TDX the list is flipped automatically.",
+    "  note       = your own notes. The converter ignores it.",
+    "",
+    "The order of the blocks is the order of the columns in the new file.",
+    "Writing rules: text in \"double quotes\", a comma between blocks, no comma after the last one.",
+    "true / false / null are written without quotes. Save, then click Reload in the app."
+  ],
+  "title": "Learning Spaces Asset Report (TDX) <-> LS-Inventory (FileMaker Pro)",
+  "source": "Updated Dec 11, 2026 using latest Field Reconciliation sheet; Campus and MAC intentionally enabled per user request.",
+  "fields": [
+    {
+      "tdx": "Location",
+      "inventory": "Building Abbreviation",
+      "type": "text",
+      "enabled": true,
+      "value_map": {},
+      "note": "Needs follow-up: TDX has full building names. FileMaker uses abbreviations; fill verified value_map before import."
+    },
+    {
+      "tdx": "Campus Location",
+      "inventory": "Campus",
+      "type": "text",
+      "enabled": true,
+      "note": "Enabled at user request, overriding sheet Ignore decision. San Marcos Campus => San Marcos verified; verify Round Rock in FileMaker.",
+      "value_map": {
+        "San Marcos Campus": "San Marcos",
+        "Round Rock Campus": "Round Rock"
+      }
+    },
+    {
+      "tdx": "Product Type",
+      "inventory": "Category",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation."
+    },
+    {
+      "tdx": "Host/Computer Name",
+      "inventory": "Computer Name",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation."
+    },
+    {
+      "tdx": "Purchase Cost",
+      "inventory": "Cost",
+      "type": "number",
+      "enabled": true,
+      "note": "Map as shown (Currency stored as number)."
+    },
+    {
+      "tdx": null,
+      "inventory": "Cost_Current",
+      "type": "number",
+      "enabled": false,
+      "note": "Determine if needed; FileMaker lookup table."
+    },
+    {
+      "tdx": null,
+      "inventory": "Critical Asset",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed; not present in TDX."
+    },
+    {
+      "tdx": null,
+      "inventory": "CTS Priority",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed; not present in TDX."
+    },
+    {
+      "tdx": "Date Received on Campus",
+      "inventory": "Date_Received",
+      "type": "date",
+      "enabled": true,
+      "note": "Map as shown; time dropped."
+    },
+    {
+      "tdx": "Owning Acct/Dept",
+      "inventory": "Department",
+      "type": "text",
+      "enabled": true,
+      "note": "Needs follow-up: required in FileMaker. Source data has populated departments."
+    },
+    {
+      "tdx": "Name",
+      "inventory": "Description",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation."
+    },
+    {
+      "tdx": "IP Address",
+      "inventory": "IP Address",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import. Actual TDX column is IP Addresses (plural); IP addresses must remain text.",
+      "tdx_aliases": [
+        "IP Addresses"
+      ]
+    },
+    {
+      "tdx": null,
+      "inventory": "Keywords",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed; FileMaker lookup table."
+    },
+    {
+      "tdx": "External ID",
+      "inventory": "kf_CTS_ID",
+      "type": "text",
+      "enabled": false,
+      "note": "NEEDS CONFIRMATION BEFORE ENABLING: numeric TDX External ID values differ from sample FileMaker CTS-... identifiers. Critical match key; do not assume equivalent."
+    },
+    {
+      "tdx": "MAC Address",
+      "inventory": "MAC Address",
+      "type": "text",
+      "enabled": true,
+      "note": "Enabled at user request; MAC addresses are text, never number. Current TDX report has 0 populated values."
+    },
+    {
+      "tdx": "Manufacturer",
+      "inventory": "Manufacturer",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown. Screenshot contains apparent typo s in FMP field; corrected to Manufacturer."
+    },
+    {
+      "tdx": "Product Model",
+      "inventory": "Model",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": "ID",
+      "inventory": null,
+      "type": "text",
+      "enabled": false,
+      "note": "TDX internal record ID; not imported."
+    },
+    {
+      "tdx": "Service Tag",
+      "inventory": null,
+      "type": "text",
+      "enabled": false,
+      "note": "Not imported; typically same as serial number."
+    },
+    {
+      "tdx": "SAP Asset Number",
+      "inventory": null,
+      "type": "text",
+      "enabled": false,
+      "note": "Not imported."
+    },
+    {
+      "tdx": "Warranty Start Date",
+      "inventory": null,
+      "type": "date",
+      "enabled": false,
+      "note": "Not imported."
+    },
+    {
+      "tdx": "Internal Notes",
+      "inventory": "Notes",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation."
+    },
+    {
+      "tdx": "Owner",
+      "inventory": "Ownership",
+      "type": "text",
+      "enabled": false,
+      "note": "NEEDS CONFIRMATION BEFORE ENABLING: TDX Owner is a person; sample FileMaker Ownership is IT Owned / Dept Owned."
+    },
+    {
+      "tdx": null,
+      "inventory": "Part Number",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed; not present in TDX."
+    },
+    {
+      "tdx": "Project",
+      "inventory": "Project Name",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": "Purchase Order Number",
+      "inventory": "Purchase Order",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": null,
+      "inventory": "Refresh Cost",
+      "type": "number",
+      "enabled": false,
+      "note": "Determine if needed; FileMaker lookup table."
+    },
+    {
+      "tdx": "Retirement Date",
+      "inventory": "Refresh Cycle",
+      "type": "date",
+      "enabled": false,
+      "note": "Ignore / don't import. Different meaning: retirement date is not a refresh-cycle duration; field absent from actual TDX report."
+    },
+    {
+      "tdx": "Expected Replacement Date",
+      "inventory": "Refresh Date",
+      "type": "date",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation."
+    },
+    {
+      "tdx": null,
+      "inventory": "Refresh_Status",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed."
+    },
+    {
+      "tdx": "Room",
+      "inventory": "Room ID",
+      "type": "text",
+      "enabled": false,
+      "note": "Ignore / don't import. Sample FileMaker Room ID combines building abbreviation and room number."
+    },
+    {
+      "tdx": "Room",
+      "inventory": "Room Number",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown. Text protects alphanumeric room values (e.g., G08)."
+    },
+    {
+      "tdx": "Serial Number",
+      "inventory": "Serial_Number",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": "Status",
+      "inventory": "Status",
+      "type": "text",
+      "enabled": true,
+      "value_map": {
+        "Received": "Received",
+        "Inventory": "Inventory",
+        "Staged": "Staged",
+        "Deployed": "Deployed",
+        "In Repair": "In Repair",
+        "Retired": "Retired",
+        "Disposed": "Disposed",
+        "Stolen/Missing": "Stolen/Missing"
+      },
+      "note": "Needs follow-up: status values must be supported by FileMaker."
+    },
+    {
+      "tdx": "TXST Property Number",
+      "inventory": "TxState ID",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": "Supplier",
+      "inventory": "Vendor",
+      "type": "text",
+      "enabled": true,
+      "note": "Map as shown."
+    },
+    {
+      "tdx": "Warranty End Date",
+      "inventory": "Warranty_Expiration",
+      "type": "date",
+      "enabled": false,
+      "note": "Ignore / don't import per latest reconciliation; retrieved from lookup table."
+    },
+    {
+      "tdx": null,
+      "inventory": "Warranty_Status",
+      "type": "text",
+      "enabled": false,
+      "note": "Determine if needed; status is text, not a date."
+    }
+  ]
+}

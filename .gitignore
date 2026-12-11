@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+# University data should not be committed to GitHub
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+*.tsv
+*.tab
+output/
+error_log.txt
