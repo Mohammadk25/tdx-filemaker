@@ -1,0 +1,94 @@
+# =====================================================================
+#   TDX <-> Inventory Converter  -  SETTINGS
+# =====================================================================
+#   Change these in the app (Settings tab) or right here in Notepad.
+#
+#   How to write a setting:    name = value
+#   Lines that start with  #  are notes and are ignored.
+#   After editing in Notepad: save the file, then close and reopen the app.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+#   CONVERSION
+# ---------------------------------------------------------------------
+
+# Which way to convert:
+#   tdx_to_inventory  = TDX Asset Report  ->  Inventory (FileMaker Pro) import file
+#   inventory_to_tdx  = Inventory (FileMaker Pro) export  ->  TDX import file
+direction = inventory_to_tdx
+
+# The file that says which TDX column goes with which Inventory field.
+# A plain name means the file is in the same folder as the app.
+mapping_file = mapping.json
+
+# Which row of the input file has the column names.
+#   auto = find it automatically (recommended), or a row number such as 1 or 3
+header_row = auto
+
+# Which sheet (tab) of an Excel file to read.
+#   auto = pick the sheet whose columns match best, or type the sheet name
+sheet_name = auto
+
+
+# ---------------------------------------------------------------------
+#   OUTPUT
+# ---------------------------------------------------------------------
+
+# Where converted files are saved.
+#   output         = the 'output' folder next to the app
+#   same_as_input  = the folder the input file is in
+#   or a full folder path, for example  C:\Users\me\Documents\Imports
+output_folder = output
+
+# File type of the converted file:
+#   xlsx           = Excel workbook (works for FileMaker Pro and TDX imports)
+#   csv            = comma-separated text
+#   same_as_input  = .csv in gives .csv out, everything else gives .xlsx
+output_format = xlsx
+
+# Add the date and time to the new file's name so older files are never overwritten (yes / no).
+add_timestamp_to_name = yes
+
+# How dates are written in CSV files and in text columns.  %m/%d/%Y gives 12/01/2026
+# (Excel files store real dates and show them in this same style.)
+date_format = %m/%d/%Y
+
+# How date-and-time values are written.  %m/%d/%Y %I:%M %p gives 12/01/2026 03:45 PM
+datetime_format = %m/%d/%Y %I:%M %p
+
+# Also copy columns that are not in mapping.json to the end of the new file (yes / no).
+keep_unmapped_columns = no
+
+# Save a short report (.txt) next to the converted file listing anything to double-check (yes / no).
+save_report = yes
+
+# Open the folder with the new file after converting (yes / no).
+open_folder_when_done = yes
+
+
+# ---------------------------------------------------------------------
+#   CLEANING
+# ---------------------------------------------------------------------
+
+# Remove extra spaces at the start and end of every value (yes / no).
+trim_spaces = yes
+
+# Leave out rows that are completely empty (yes / no).
+skip_empty_rows = yes
+
+# What to do when a field has a value list in mapping.json and a value is not on it:
+#   keep   = copy the value as it is (it is listed in the report)
+#   blank  = leave that cell empty (it is listed in the report)
+unmatched_values = keep
+
+
+# ---------------------------------------------------------------------
+#   APPEARANCE
+# ---------------------------------------------------------------------
+
+# Look of the app:  light  or  dark
+theme = light
+
+# The folder the file picker opens in. The app fills this in by itself.
+last_folder = C:\Users\hzp20\Downloads
